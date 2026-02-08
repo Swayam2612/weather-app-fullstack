@@ -10,7 +10,7 @@ function App() {
   const fetchWeather = async () => {
     try {
       // Sends a GET request to the backend (e.g., /api/weather/London)
-      const response = await axios.get(`https://your-backend.onrender.com/api/weather/${city}`);  // Replace with your actual Render backend URL
+      const response = await axios.get(`https://weather-app-fullstack-6sg3.onrender.com');  // Replace with your actual Render backend URL
       setWeather(response.data);  // Updates the UI with weather data
       setError('');  // Clears any previous errors
     } catch (err) {
