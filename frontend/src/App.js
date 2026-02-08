@@ -10,7 +10,7 @@ function App() {
   const fetchWeather = async () => {
     try {
       // Sends a GET request to the backend (e.g., /api/weather/London)
-      const response = await axios.get(`http://localhost:5000/api/weather/${city}`);
+      const response = await axios.get(`https://your-backend.onrender.com/api/weather/${city}`);  // Replace with your actual Render backend URL
       setWeather(response.data);  // Updates the UI with weather data
       setError('');  // Clears any previous errors
     } catch (err) {
@@ -25,17 +25,17 @@ function App() {
       <input
         type="text"
         value={city}
-        onChange={(e) => setCity(e.target.value)}  // Updates 'city' as user types
+        onChange={(e) => setCity(e.target.value)}  {/* Updates 'city' as user types */}
         placeholder="Enter city name"
       />
-      <button onClick={fetchWeather}>Get Weather</button>  // Calls fetchWeather when clicked
-      {error && <p style={{ color: 'red' }}>{error}</p>}  // Shows error if any
-      {weather && (  // Shows weather only if data exists
+      <button onClick={fetchWeather}>Get Weather</button>  {/* Calls fetchWeather when clicked */}
+      {error && <p style={{ color: 'red' }}>{error}</p>}  {/* Shows error if any */}
+      {weather && (  {/* Shows weather only if data exists */}
         <div>
-          <h2>{weather.name}</h2>  // City name
-          <p>Temperature: {weather.main.temp}°C</p>  // Temp from API
-          <p>Humidity: {weather.main.humidity}%</p>  // Humidity from API
-          <p>Description: {weather.weather[0].description}</p>  // Weather description
+          <h2>{weather.name}</h2>  {/* City name */}
+          <p>Temperature: {weather.main.temp}°C</p>  {/* Temp from API */}
+          <p>Humidity: {weather.main.humidity}%</p>  {/* Humidity from API */}
+          <p>Description: {weather.weather[0].description}</p>  {/* Weather description */}
         </div>
       )}
     </div>
