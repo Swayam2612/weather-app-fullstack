@@ -1,0 +1,8 @@
+.App {
+  text-align: center;  /* Centers text and elements */
+  margin: 50px;  /* Adds space around the app */
+}
+input, button {
+  margin: 10px;  /* Space between input/button */
+  padding: 10px;  /* Makes them bigger/taller */
+}
